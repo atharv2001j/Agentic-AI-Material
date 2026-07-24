@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aether - Tiny Agent Node</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="brand">
+                <span class="logo-icon"></span>
+                <div class="logo-text">
+                    <h1>AETHER</h1>
+                    <span class="logo-subtitle">TINY AGENT NODE v1.0</span>
+                </div>
+            </div>
+            <div class="system-status">
+                <div class="status-indicator">
+                    <span class="status-dot pulsing" id="connection-status-dot"></span>
+                    <span id="connection-status-text">API Key Required</span>
+                </div>
+                <button id="settings-toggle-btn" class="icon-button" title="Configure Node Settings">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Layout -->
+        <main class="dashboard-grid">
+            
+            <!-- Left Side: Chat Console -->
+            <section class="panel chat-panel" aria-label="Agent Chat Console">
+                <div class="panel-header">
+                    <span class="panel-title">AGENT INTERFACE</span>
+                    <div class="panel-actions">
+                        <button id="clear-chat-btn" class="text-button" title="Clear conversation history">Clear Log</button>
+                    </div>
+                </div>
+                
+                <!-- Messages Feed -->
+                <div class="messages-feed" id="chat-messages">
+                    <div class="message system-msg">
+                        <div class="message-sender">SYSTEM NODE</div>
+                        <div class="message-content">
+                            Welcome to <strong>Aether Agent Node</strong>. Configure your Gemini API key to begin communicating with the agent. The agent can answer general queries and use the <strong>Weather</strong> and <strong>Calculator</strong> tools automatically.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Message Input Footer -->
+                <div class="chat-input-container">
+                    <div class="input-tools-bar">
+                        <span class="tool-tag" title="Agent will call Open-Meteo for weather calculations">
+                            <span class="tool-tag-dot weather-dot"></span> Weather Tool Active
+                        </span>
+                        <span class="tool-tag" title="Agent will evaluate math questions safely">
+                            <span class="tool-tag-dot calc-dot"></span> Calculator Active
+                        </span>
+                    </div>
+                    <form id="chat-form" class="chat-form">
+                        <textarea 
+                            id="chat-input" 
+                            placeholder="Ask the agent to check the weather or solve some math..." 
+                            rows="1" 
+                            required
+                        ></textarea>
+                        <button type="submit" id="send-btn" class="send-button" disabled>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Right Side: Developer Console & Tool Display -->
+            <section class="panel console-panel" aria-label="Agent Reasoning Console">
+                
+                <!-- Inner Thought Logs -->
+                <div class="console-sub-panel thoughts-sub-panel">
+                    <div class="panel-header">
+                        <span class="panel-title">THOUGHTS & RUNTIME TRACE</span>
+                    </div>
+                    <div class="console-terminal" id="console-logs">
+                        <div class="console-line system-line">[SYSTEM] Ready. Waiting for user interaction.</div>
+                    </div>
+                </div>
+
+                <!-- Widget Display Panel -->
+                <div class="console-sub-panel widgets-sub-panel">
+                    <div class="panel-header">
+                        <span class="panel-title">ACTIVE WIDGET DECK</span>
+                    </div>
+                    <div class="widget-deck" id="widget-container">
+                        <div class="widget-placeholder" id="widget-placeholder-text">
+                            No tools are currently executing. Trigger a tool call to see visual widgets render here.
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+        <!-- Settings Modal / Overlay -->
+        <div class="modal-overlay" id="settings-modal">
+            <div class="modal-container">
+                <div class="modal-header">
+                    <h2>Configuration Settings</h2>
+                    <button id="settings-close-btn" class="close-button">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="settings-form-group">
+                        <label for="gemini-key-input">Gemini API Key</label>
+                        <p class="field-description">Enter your Gemini Developer API Key. The key is saved in your browser's local storage and is only used to send requests directly to the Gemini API endpoint.</p>
+                        <div class="input-password-wrapper">
+                            <input 
+                                type="password" 
+                                id="gemini-key-input" 
+                                placeholder="AIzaSy..." 
+                                autocomplete="off"
+                            >
+                            <button id="toggle-key-visibility-btn" type="button" class="field-toggle-btn" title="Toggle Visibility">Show</button>
+                        </div>
+                    </div>
+                    <div id="settings-error-msg" class="error-banner hidden"></div>
+                    <div id="settings-success-msg" class="success-banner hidden">Key saved and verified. Ready to compute!</div>
+                </div>
+                <div class="modal-footer">
+                    <button id="save-settings-btn" class="primary-button">Save & Initialize</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Script Imports -->
+    <script src="tools.js"></script>
+    <script src="agent.js"></script>
+    <script src="ui.js"></script>
+</body>
+</html>
